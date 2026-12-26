@@ -32,4 +32,15 @@ public class BugService {
     public void deleteBug(Long id) {
         bugRepository.deleteById(id);
     }
+    public Optional<Bug> updateBug(Long id, Bug updatedBug) {
+    return bugRepository.findById(id).map(existingBug -> {
+        existingBug.setTitle(updatedBug.getTitle());
+        existingBug.setDescription(updatedBug.getDescription());
+        existingBug.setStatus(updatedBug.getStatus());
+        existingBug.setPriority(updatedBug.getPriority());
+        existingBug.setAssignedTo(updatedBug.getAssignedTo());
+
+        return bugRepository.save(existingBug);
+    });
+}
 }
