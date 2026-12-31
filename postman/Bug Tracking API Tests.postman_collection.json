@@ -1,0 +1,224 @@
+{
+  "info": {
+    "_postman_id": "204dadb0-60bf-41da-b323-be38c7c2ba17",
+    "name": "Bug Tracking API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61139600",
+    "_collection_link": "https://go.postman.co/collection/61139600-204dadb0-60bf-41da-b323-be38c7c2ba17?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Bug",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Bug is created successfully\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "    pm.expect(response.title).to.eql(\"Dashboard not loading\");",
+              "});",
+              "",
+              "pm.test(\"Response time is acceptable\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Dashboard not loading\",\r\n  \"description\": \"Dashboard is not loading after login.\",\r\n  \"status\": \"Open\",\r\n  \"priority\": \"High\",\r\n  \"assignedTo\": \"Developer\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/bugs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "bugs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Bugs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/bugs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "bugs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Bug By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Correct bug ID is returned\", function () {",
+              "    pm.expect(pm.response.json().id).to.eql(7);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/bugs/7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "bugs",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Bug",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Bug title is updated\", function () {",
+              "    pm.expect(pm.response.json().title)",
+              "        .to.eql(\"Dashboard loading issue - Updated\");",
+              "});",
+              "",
+              "pm.test(\"Bug status is updated\", function () {",
+              "    pm.expect(pm.response.json().status).to.eql(\"In Progress\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Dashboard loading issue - Updated\",\r\n  \"description\": \"Dashboard is now loading after login.\",\r\n  \"status\": \"In Progress\",\r\n  \"priority\": \"Medium\",\r\n  \"assignedTo\": \"Developer\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/bugs/7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "bugs",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Bug",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/bugs/6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "bugs",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
