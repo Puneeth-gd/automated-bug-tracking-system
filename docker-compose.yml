@@ -26,6 +26,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bug_tracking_db?createDatabaseIfNotExist=true
       SPRING_DATASOURCE_USERNAME: buguser
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL} 
     depends_on:
       mysql:
         condition: service_healthy
