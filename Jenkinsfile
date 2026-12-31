@@ -24,21 +24,17 @@ pipeline {
 
         stage('Build Docker images') {
             steps {
-                withEnv(['PATH+DOCKER=C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/bin;C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins']) {
-                    bat 'docker compose build backend'
-                }
+                bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe build backend'
             }
         }
 
         stage('Deploy with Docker Compose') {
             steps {
-                withEnv(['PATH+DOCKER=C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/bin;C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins']) {
-                    withCredentials([
-                        string(credentialsId: 'mysql-app-password', variable: 'MYSQL_PASSWORD'),
-                        string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
-                    ]) {
-                        bat 'docker compose up -d'
-                    }
+                withCredentials([
+                    string(credentialsId: 'mysql-app-password', variable: 'MYSQL_PASSWORD'),
+                    string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
+                ]) {
+                    bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe up -d'
                 }
             }
         }
