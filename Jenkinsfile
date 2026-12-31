@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'Temurin-25'
+    }
+
     options {
         timestamps()
     }
