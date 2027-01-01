@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 import BugForm from "./components/BugForm";
@@ -35,7 +36,15 @@ function App() {
             const response = await getAllBugs();
             setBugs(response.data);
         } catch (error) {
-            showMessage("Failed to load bugs!", "error");
+            console.error("Fetch bugs error:", error);
+            console.error("Backend response:", error.response?.data);
+
+            showMessage(
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to load bugs!",
+                "error"
+            );
         }
     };
 
@@ -58,7 +67,15 @@ function App() {
             await fetchBugs();
 
         } catch (error) {
-            showMessage("Operation failed!", "error");
+            console.error("Bug operation error:", error);
+            console.error("Backend response:", error.response?.data);
+
+            showMessage(
+                error.response?.data?.message ||
+                error.message ||
+                "Operation failed!",
+                "error"
+            );
         }
     };
 
@@ -89,7 +106,15 @@ function App() {
             await fetchBugs();
 
         } catch (error) {
-            showMessage("Failed to delete bug!", "error");
+            console.error("Delete bug error:", error);
+            console.error("Backend response:", error.response?.data);
+
+            showMessage(
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to delete bug!",
+                "error"
+            );
         }
     };
 
