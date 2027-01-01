@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -18,7 +19,14 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                bat 'mvnw.cmd -B clean verify'
+                withCredentials([
+                    string(
+                        credentialsId: 'mysql-app-password',
+                        variable: 'MYSQL_PASSWORD'
+                    )
+                ]) {
+                    bat 'mvnw.cmd -B clean verify'
+                }
             }
         }
 
@@ -31,9 +39,14 @@ pipeline {
         stage('Deploy') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'mysql-app-password', variable: 'MYSQL_PASSWORD'),
-                    string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD'),
-                    string(credentialsId: 'slack-webhook-url', variable: 'SLACK_WEBHOOK_URL')
+                    string(
+                        credentialsId: 'mysql-app-password',
+                        variable: 'MYSQL_PASSWORD'
+                    ),
+                    string(
+                        credentialsId: 'mysql-root-password',
+                        variable: 'MYSQL_ROOT_PASSWORD'
+                    )
                 ]) {
                     bat 'docker compose up -d'
                 }
@@ -45,6 +58,7 @@ pipeline {
         success {
             echo 'Build and deployment successful.'
         }
+
         failure {
             echo 'Pipeline failed. Check the console output.'
         }
