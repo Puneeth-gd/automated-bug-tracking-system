@@ -22,9 +22,24 @@ pipeline {
             }
         }
 
+        stage('Verify Docker engine') {
+            steps {
+                withEnv(['DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine']) {
+                    bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe info --format "{{.ServerVersion}}"'
+                }
+            }
+        }
+
         stage('Build Docker images') {
             steps {
-                bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe build backend'
+                withCredentials([
+                    string(credentialsId: 'mysql-app-password', variable: 'MYSQL_PASSWORD'),
+                    string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
+                ]) {
+                    withEnv(['DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine']) {
+                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe build backend'
+                    }
+                }
             }
         }
 
@@ -34,7 +49,9 @@ pipeline {
                     string(credentialsId: 'mysql-app-password', variable: 'MYSQL_PASSWORD'),
                     string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
                 ]) {
-                    bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe up -d'
+                    withEnv(['DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine']) {
+                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe up -d'
+                    }
                 }
             }
         }
