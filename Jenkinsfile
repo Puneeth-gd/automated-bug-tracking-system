@@ -32,7 +32,10 @@ pipeline {
 
         stage('Build Docker Images') {
             steps {
-                bat 'docker compose build'
+                bat '''
+                    cd /d "%WORKSPACE%"
+                    C:\\ProgramData\\Docker\\cli-plugins\\docker-compose.exe -f docker-compose.yml build
+                '''
             }
         }
 
@@ -48,7 +51,10 @@ pipeline {
                         variable: 'MYSQL_ROOT_PASSWORD'
                     )
                 ]) {
-                    bat 'docker compose up -d'
+                    bat '''
+                        cd /d "%WORKSPACE%"
+                        C:\\ProgramData\\Docker\\cli-plugins\\docker-compose.exe -f docker-compose.yml up -d
+                    '''
                 }
             }
         }
