@@ -7,6 +7,7 @@ pipeline {
 
     options {
         timestamps()
+        disableConcurrentBuilds()
     }
 
     stages {
@@ -37,7 +38,7 @@ pipeline {
                     string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
                 ]) {
                     withEnv(['DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine']) {
-                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe build backend'
+                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe -p automated-bug-tracking-system build backend'
                     }
                 }
             }
@@ -50,7 +51,7 @@ pipeline {
                     string(credentialsId: 'mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
                 ]) {
                     withEnv(['DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine']) {
-                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe up -d'
+                        bat 'C:/Users/Puttaraja/AppData/Local/Programs/DockerDesktop/resources/cli-plugins/docker-compose.exe -p automated-bug-tracking-system up -d'
                     }
                 }
             }
